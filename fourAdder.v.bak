@@ -1,0 +1,19 @@
+//This module was submitted as part of the solution for lab3.
+module fourAdder(a0,a1,cin, out,cout);
+	input [3:0] a0;
+	input [3:0] a1;
+	output [3:0] out;
+	input cin;
+	output cout;
+	wire [3:0] c1;
+	wire [3:0] i0;
+	assign i0[0] = a1[0]^cin;
+	assign i0[1] = a1[1]^cin;
+	assign i0[2] = a1[2]^cin;
+	assign i0[3] = a1[3]^cin;
+	fullAdder f0(a0[3],i0[3],cin,out[3],c1[0]);
+	fullAdder f1(a0[2],i0[2],c1[0],out[2],c1[1]);
+	fullAdder f2(a0[1],i0[1],c1[1],out[1],c1[2]);
+	fullAdder f3(a0[0],i0[0],c1[2],out[0],c1[3]);
+	assign cout = c1[3];
+endmodule

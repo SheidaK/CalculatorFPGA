@@ -1,0 +1,253 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "n0[0]",
+					"strict" : false
+				},
+				{
+					"name" : "n0[1]",
+					"strict" : false
+				},
+				{
+					"name" : "n0[2]",
+					"strict" : false
+				},
+				{
+					"name" : "n0[3]",
+					"strict" : false
+				},
+				{
+					"name" : "n0[4]",
+					"strict" : false
+				},
+				{
+					"name" : "n0[5]",
+					"strict" : false
+				},
+				{
+					"name" : "n0[6]",
+					"strict" : false
+				},
+				{
+					"name" : "n1[1]",
+					"strict" : false
+				},
+				{
+					"name" : "n1[2]",
+					"strict" : false
+				},
+				{
+					"name" : "n1[3]",
+					"strict" : false
+				},
+				{
+					"name" : "n1[5]",
+					"strict" : false
+				},
+				{
+					"name" : "n1[6]",
+					"strict" : false
+				},
+				{
+					"name" : "n2[0]",
+					"strict" : false
+				},
+				{
+					"name" : "n2[1]",
+					"strict" : false
+				},
+				{
+					"name" : "n2[2]",
+					"strict" : false
+				},
+				{
+					"name" : "n2[3]",
+					"strict" : false
+				},
+				{
+					"name" : "n2[4]",
+					"strict" : false
+				},
+				{
+					"name" : "n2[5]",
+					"strict" : false
+				},
+				{
+					"name" : "n2[6]",
+					"strict" : false
+				},
+				{
+					"name" : "n3[0]",
+					"strict" : false
+				},
+				{
+					"name" : "n3[1]",
+					"strict" : false
+				},
+				{
+					"name" : "n3[2]",
+					"strict" : false
+				},
+				{
+					"name" : "n3[3]",
+					"strict" : false
+				},
+				{
+					"name" : "n3[4]",
+					"strict" : false
+				},
+				{
+					"name" : "n3[6]",
+					"strict" : false
+				},
+				{
+					"name" : "n4[0]",
+					"strict" : false
+				},
+				{
+					"name" : "n4[1]",
+					"strict" : false
+				},
+				{
+					"name" : "n4[2]",
+					"strict" : false
+				},
+				{
+					"name" : "n4[3]",
+					"strict" : false
+				},
+				{
+					"name" : "n4[4]",
+					"strict" : false
+				},
+				{
+					"name" : "n4[5]",
+					"strict" : false
+				},
+				{
+					"name" : "n4[6]",
+					"strict" : false
+				},
+				{
+					"name" : "n5[0]",
+					"strict" : false
+				},
+				{
+					"name" : "n5[1]",
+					"strict" : false
+				},
+				{
+					"name" : "n5[2]",
+					"strict" : false
+				},
+				{
+					"name" : "n5[3]",
+					"strict" : false
+				},
+				{
+					"name" : "n5[4]",
+					"strict" : false
+				},
+				{
+					"name" : "n5[5]",
+					"strict" : false
+				},
+				{
+					"name" : "n5[6]",
+					"strict" : false
+				},
+				{
+					"name" : "led[0]",
+					"strict" : false
+				},
+				{
+					"name" : "led[1]",
+					"strict" : false
+				},
+				{
+					"name" : "led[2]",
+					"strict" : false
+				},
+				{
+					"name" : "led[3]",
+					"strict" : false
+				},
+				{
+					"name" : "led[4]",
+					"strict" : false
+				},
+				{
+					"name" : "led[5]",
+					"strict" : false
+				},
+				{
+					"name" : "led[6]",
+					"strict" : false
+				},
+				{
+					"name" : "led[7]",
+					"strict" : false
+				},
+				{
+					"name" : "led[8]",
+					"strict" : false
+				},
+				{
+					"name" : "led[9]",
+					"strict" : false
+				},
+				{
+					"name" : "sw[7]",
+					"strict" : false
+				},
+				{
+					"name" : "sw[6]",
+					"strict" : false
+				},
+				{
+					"name" : "sw[5]",
+					"strict" : false
+				},
+				{
+					"name" : "sw[4]",
+					"strict" : false
+				},
+				{
+					"name" : "sw[3]",
+					"strict" : false
+				},
+				{
+					"name" : "sw[2]",
+					"strict" : false
+				},
+				{
+					"name" : "sw[1]",
+					"strict" : false
+				},
+				{
+					"name" : "sw[0]",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "newNumber",
+					"strict" : false
+				},
+				{
+					"name" : "resetButton",
+					"strict" : false
+				},
+				{
+					"name" : "negativeSwitch",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

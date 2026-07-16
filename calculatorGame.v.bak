@@ -1,0 +1,51 @@
+module Lab4(clk, resetButton, result, n0,n1,n2,n3,n4,n5);
+	input wire clk,resetButton;
+	input [7:0] result;
+	output [6:0] n0,n1,n2,n3,n4,n5;
+	reg [3:0] firstDigit,secondDigit;
+	reg [64:0] counter;
+	reg [3:0]one,one_secondDigit;
+	wire [3:0] nout,second_nout;
+	wire ci=1;
+	wire co;
+	reg [3:0] num1,num2;
+	display d0(.in(num1),.out(n0));
+	display d1(.in(num2),.out(n2));
+	
+	fourAdder f0(.a0(firstDigit),.a1(one), .cin(ci),.out(nout),.cout(co));
+	fourAdder f1(.a0(secondDigit),.a1(one_secondDigit), .cin(ci),.out(second_nout),.cout(co));
+	always @(posedge clk) begin
+		if(~resetButton) begin
+			firstDigit<=4'b0000;
+			secondDigit<=4'b1010;
+			//random number
+			//num1<=
+			//num2<=
+			counter<=0;
+		end else begin
+			if(counter<12500000) begin
+				counter<=counter+1;
+			end else begin
+				counter<=0;
+					if(firstDigit!=4'b0000 | secondDigit!=4'b0000) begin
+						if(firstDigit==4'b0000) begin
+							firstDigit<=4'b1001;
+							one_secondDigit<=4'b1000;
+							secondDigit<=second_nout;
+						end else begin
+							one<=4'b1000;
+							firstDigit<=nout;
+						end
+					end else begin
+							//display L on hex1 and nothing on other 5 7 led segments.
+							n0<=6'b1110110;
+							n1<=6'b1111111;
+							n2<=6'b1111111;
+							n3<=6'b1111111;
+							n4<=6'b1111111;
+							n5<=6'b1111111;
+					end
+			end
+		end
+	end
+endmodule

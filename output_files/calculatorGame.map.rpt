@@ -1,0 +1,725 @@
+Analysis & Synthesis report for calculatorGame
+Wed Dec 04 17:34:49 2024
+Quartus Prime Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. User-Specified and Inferred Latches
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 13. Parameter Settings for Inferred Entity Instance: lpm_divide:Div1
+ 14. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0
+ 15. Parameter Settings for Inferred Entity Instance: lpm_mult:Mult0
+ 16. lpm_mult Parameter Settings by Entity Instance
+ 17. Port Connectivity Checks: "division:d"
+ 18. Port Connectivity Checks: "fourAdder:fa3"
+ 19. Port Connectivity Checks: "fourAdder:fa2"
+ 20. Port Connectivity Checks: "fourAdder:fa0"
+ 21. Post-Synthesis Netlist Statistics for Top Partition
+ 22. Elapsed Time Per Partition
+ 23. Analysis & Synthesis Messages
+ 24. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed Dec 04 17:34:49 2024       ;
+; Quartus Prime Version              ; 20.1.0 Build 711 06/05/2020 SJ Lite Edition ;
+; Revision Name                      ; calculatorGame                              ;
+; Top-level Entity Name              ; calculatorGame                              ;
+; Family                             ; MAX 10                                      ;
+; Total logic elements               ; 421                                         ;
+;     Total combinational functions  ; 412                                         ;
+;     Dedicated logic registers      ; 33                                          ;
+; Total registers                    ; 33                                          ;
+; Total pins                         ; 64                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 0                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
+; UFM blocks                         ; 0                                           ;
+; ADC blocks                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C6GES   ;                    ;
+; Top-level entity name                                            ; calculatorGame     ; calculatorGame     ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 24          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 16          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-16        ;   0.0%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                   ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                               ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------+---------+
+; calculatorGame.v                 ; yes             ; User Verilog HDL File        ; Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v                 ;         ;
+; display.v                        ; yes             ; User Verilog HDL File        ; Z:/eecs3201/version2/Project_finalVersion/display.v                        ;         ;
+; fullAdder.v                      ; yes             ; User Verilog HDL File        ; Z:/eecs3201/version2/Project_finalVersion/fullAdder.v                      ;         ;
+; fourAdder.v                      ; yes             ; User Verilog HDL File        ; Z:/eecs3201/version2/Project_finalVersion/fourAdder.v                      ;         ;
+; multiplication.v                 ; yes             ; User Verilog HDL File        ; Z:/eecs3201/version2/Project_finalVersion/multiplication.v                 ;         ;
+; division.v                       ; yes             ; User Verilog HDL File        ; Z:/eecs3201/version2/Project_finalVersion/division.v                       ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_divide.tdf      ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/abs_divider.inc     ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/sign_div_unsign.inc ;         ;
+; aglobal201.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/aglobal201.inc      ;         ;
+; db/lpm_divide_csl.tdf            ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/lpm_divide_csl.tdf            ;         ;
+; db/sign_div_unsign_ekh.tdf       ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/sign_div_unsign_ekh.tdf       ;         ;
+; db/alt_u_div_6fe.tdf             ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/alt_u_div_6fe.tdf             ;         ;
+; db/add_sub_t3c.tdf               ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/add_sub_t3c.tdf               ;         ;
+; db/add_sub_u3c.tdf               ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/add_sub_u3c.tdf               ;         ;
+; db/lpm_divide_mtl.tdf            ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/lpm_divide_mtl.tdf            ;         ;
+; db/sign_div_unsign_olh.tdf       ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/sign_div_unsign_olh.tdf       ;         ;
+; db/alt_u_div_qhe.tdf             ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/alt_u_div_qhe.tdf             ;         ;
+; db/lpm_divide_ckl.tdf            ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/lpm_divide_ckl.tdf            ;         ;
+; db/sign_div_unsign_bkh.tdf       ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/sign_div_unsign_bkh.tdf       ;         ;
+; db/alt_u_div_0fe.tdf             ; yes             ; Auto-Generated Megafunction  ; Z:/eecs3201/version2/Project_finalVersion/db/alt_u_div_0fe.tdf             ;         ;
+; lpm_mult.tdf                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_mult.tdf        ;         ;
+; lpm_add_sub.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_add_sub.inc     ;         ;
+; multcore.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/multcore.inc        ;         ;
+; bypassff.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/bypassff.inc        ;         ;
+; altshift.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altshift.inc        ;         ;
+; multcore.tdf                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/multcore.tdf        ;         ;
+; csa_add.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/csa_add.inc         ;         ;
+; mpar_add.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mpar_add.inc        ;         ;
+; muleabz.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/muleabz.inc         ;         ;
+; mul_lfrg.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mul_lfrg.inc        ;         ;
+; mul_boothc.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mul_boothc.inc      ;         ;
+; alt_ded_mult.inc                 ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/alt_ded_mult.inc    ;         ;
+; alt_ded_mult_y.inc               ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/alt_ded_mult_y.inc  ;         ;
+; dffpipe.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/dffpipe.inc         ;         ;
+; mpar_add.tdf                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mpar_add.tdf        ;         ;
+; altshift.tdf                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altshift.tdf        ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------+---------+
+
+
++-------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary           ;
++---------------------------------------------+---------+
+; Resource                                    ; Usage   ;
++---------------------------------------------+---------+
+; Estimated Total logic elements              ; 421     ;
+;                                             ;         ;
+; Total combinational functions               ; 412     ;
+; Logic element usage by number of LUT inputs ;         ;
+;     -- 4 input functions                    ; 104     ;
+;     -- 3 input functions                    ; 122     ;
+;     -- <=2 input functions                  ; 186     ;
+;                                             ;         ;
+; Logic elements by mode                      ;         ;
+;     -- normal mode                          ; 298     ;
+;     -- arithmetic mode                      ; 114     ;
+;                                             ;         ;
+; Total registers                             ; 33      ;
+;     -- Dedicated logic registers            ; 33      ;
+;     -- I/O registers                        ; 0       ;
+;                                             ;         ;
+; I/O pins                                    ; 64      ;
+;                                             ;         ;
+; Embedded Multiplier 9-bit elements          ; 0       ;
+;                                             ;         ;
+; Maximum fan-out node                        ; num2[1] ;
+; Maximum fan-out                             ; 46      ;
+; Total fan-out                               ; 1326    ;
+; Average fan-out                             ; 2.31    ;
++---------------------------------------------+---------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                ;
++----------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node             ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                                                             ; Entity Name         ; Library Name ;
++----------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |calculatorGame                        ; 412 (47)            ; 33 (19)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 64   ; 0            ; 0          ; |calculatorGame                                                                                                 ; calculatorGame      ; work         ;
+;    |display:d0|                        ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|display:d0                                                                                      ; display             ; work         ;
+;    |display:d1|                        ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|display:d1                                                                                      ; display             ; work         ;
+;    |display:d2|                        ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|display:d2                                                                                      ; display             ; work         ;
+;    |display:d3|                        ; 5 (5)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|display:d3                                                                                      ; display             ; work         ;
+;    |display:d4|                        ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|display:d4                                                                                      ; display             ; work         ;
+;    |display:d5|                        ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|display:d5                                                                                      ; display             ; work         ;
+;    |division:d|                        ; 77 (77)             ; 6 (6)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|division:d                                                                                      ; division            ; work         ;
+;    |fourAdder:fa0|                     ; 6 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa0                                                                                   ; fourAdder           ; work         ;
+;       |fullAdder:f1|                   ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa0|fullAdder:f1                                                                      ; fullAdder           ; work         ;
+;       |fullAdder:f2|                   ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa0|fullAdder:f2                                                                      ; fullAdder           ; work         ;
+;       |fullAdder:f3|                   ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa0|fullAdder:f3                                                                      ; fullAdder           ; work         ;
+;    |fourAdder:fa2|                     ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa2                                                                                   ; fourAdder           ; work         ;
+;       |fullAdder:f0|                   ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa2|fullAdder:f0                                                                      ; fullAdder           ; work         ;
+;       |fullAdder:f1|                   ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa2|fullAdder:f1                                                                      ; fullAdder           ; work         ;
+;       |fullAdder:f2|                   ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa2|fullAdder:f2                                                                      ; fullAdder           ; work         ;
+;       |fullAdder:f3|                   ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa2|fullAdder:f3                                                                      ; fullAdder           ; work         ;
+;    |fourAdder:fa3|                     ; 14 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa3                                                                                   ; fourAdder           ; work         ;
+;       |fullAdder:f1|                   ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa3|fullAdder:f1                                                                      ; fullAdder           ; work         ;
+;       |fullAdder:f2|                   ; 8 (8)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa3|fullAdder:f2                                                                      ; fullAdder           ; work         ;
+;       |fullAdder:f3|                   ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|fourAdder:fa3|fullAdder:f3                                                                      ; fullAdder           ; work         ;
+;    |lpm_divide:Div0|                   ; 25 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Div0                                                                                 ; lpm_divide          ; work         ;
+;       |lpm_divide_csl:auto_generated|  ; 25 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Div0|lpm_divide_csl:auto_generated                                                   ; lpm_divide_csl      ; work         ;
+;          |sign_div_unsign_ekh:divider| ; 25 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Div0|lpm_divide_csl:auto_generated|sign_div_unsign_ekh:divider                       ; sign_div_unsign_ekh ; work         ;
+;             |alt_u_div_6fe:divider|    ; 25 (25)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Div0|lpm_divide_csl:auto_generated|sign_div_unsign_ekh:divider|alt_u_div_6fe:divider ; alt_u_div_6fe       ; work         ;
+;    |lpm_divide:Div1|                   ; 109 (0)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Div1                                                                                 ; lpm_divide          ; work         ;
+;       |lpm_divide_mtl:auto_generated|  ; 109 (0)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Div1|lpm_divide_mtl:auto_generated                                                   ; lpm_divide_mtl      ; work         ;
+;          |sign_div_unsign_olh:divider| ; 109 (0)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Div1|lpm_divide_mtl:auto_generated|sign_div_unsign_olh:divider                       ; sign_div_unsign_olh ; work         ;
+;             |alt_u_div_qhe:divider|    ; 109 (109)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Div1|lpm_divide_mtl:auto_generated|sign_div_unsign_olh:divider|alt_u_div_qhe:divider ; alt_u_div_qhe       ; work         ;
+;    |lpm_divide:Mod0|                   ; 59 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
+;       |lpm_divide_ckl:auto_generated|  ; 59 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Mod0|lpm_divide_ckl:auto_generated                                                   ; lpm_divide_ckl      ; work         ;
+;          |sign_div_unsign_bkh:divider| ; 59 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Mod0|lpm_divide_ckl:auto_generated|sign_div_unsign_bkh:divider                       ; sign_div_unsign_bkh ; work         ;
+;             |alt_u_div_0fe:divider|    ; 59 (59)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|lpm_divide:Mod0|lpm_divide_ckl:auto_generated|sign_div_unsign_bkh:divider|alt_u_div_0fe:divider ; alt_u_div_0fe       ; work         ;
+;    |multiplication:multiplier|         ; 36 (36)             ; 8 (8)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculatorGame|multiplication:multiplier                                                                       ; multiplication      ; work         ;
++----------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++---------------------------------------------------------------------------------------------------+
+; User-Specified and Inferred Latches                                                               ;
++----------------------------------------------------+---------------------+------------------------+
+; Latch Name                                         ; Latch Enable Signal ; Free of Timing Hazards ;
++----------------------------------------------------+---------------------+------------------------+
+; multiplication:multiplier|firstNum[0]              ; newNumber           ; yes                    ;
+; multiplication:multiplier|secondNum[0]             ; newNumber           ; yes                    ;
+; multiplication:multiplier|firstNum[1]              ; newNumber           ; yes                    ;
+; multiplication:multiplier|secondNum[1]             ; newNumber           ; yes                    ;
+; multiplication:multiplier|firstNum[2]              ; newNumber           ; yes                    ;
+; multiplication:multiplier|secondNum[2]             ; newNumber           ; yes                    ;
+; multiplication:multiplier|firstNum[3]              ; newNumber           ; yes                    ;
+; multiplication:multiplier|secondNum[3]             ; newNumber           ; yes                    ;
+; Number of user-specified and inferred latches = 8  ;                     ;                        ;
++----------------------------------------------------+---------------------+------------------------+
+Note: All latches listed above may not be present at the end of synthesis due to various synthesis optimizations.
+
+
++---------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                              ;
++----------------------------------------+----------------------------------------+
+; Register name                          ; Reason for Removal                     ;
++----------------------------------------+----------------------------------------+
+; num2[4..7]                             ; Stuck at GND due to stuck port data_in ;
+; num1[4..7]                             ; Stuck at GND due to stuck port data_in ;
+; sign[1]                                ; Merged with num2[1]                    ;
+; led[1]~reg0                            ; Merged with led[0]~reg0                ;
+; led[2]~reg0                            ; Merged with led[0]~reg0                ;
+; led[3]~reg0                            ; Merged with led[0]~reg0                ;
+; led[4]~reg0                            ; Merged with led[0]~reg0                ;
+; led[5]~reg0                            ; Merged with led[0]~reg0                ;
+; led[6]~reg0                            ; Merged with led[0]~reg0                ;
+; led[7]~reg0                            ; Merged with led[0]~reg0                ;
+; led[8]~reg0                            ; Merged with led[0]~reg0                ;
+; led[9]~reg0                            ; Merged with led[0]~reg0                ;
+; lfsr3[1]                               ; Merged with lfsr2[1]                   ;
+; division:d|result[6]                   ; Merged with division:d|result[7]       ;
+; division:d|result[5]                   ; Merged with division:d|result[4]       ;
+; Total Number of Removed Registers = 21 ;                                        ;
++----------------------------------------+----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 33    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 9     ;
+; Number of registers using Asynchronous Clear ; 14    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 15    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |calculatorGame|result[2]  ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |calculatorGame|symbol[0]  ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |calculatorGame|result[5]  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                ;
+; LPM_WIDTHD             ; 7              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_csl ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div1 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_mtl ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_ckl ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_mult:Mult0                 ;
++------------------------------------------------+----------+---------------------+
+; Parameter Name                                 ; Value    ; Type                ;
++------------------------------------------------+----------+---------------------+
+; AUTO_CARRY_CHAINS                              ; ON       ; AUTO_CARRY          ;
+; IGNORE_CARRY_BUFFERS                           ; OFF      ; IGNORE_CARRY        ;
+; AUTO_CASCADE_CHAINS                            ; ON       ; AUTO_CASCADE        ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF      ; IGNORE_CASCADE      ;
+; LPM_WIDTHA                                     ; 4        ; Untyped             ;
+; LPM_WIDTHB                                     ; 7        ; Untyped             ;
+; LPM_WIDTHP                                     ; 11       ; Untyped             ;
+; LPM_WIDTHR                                     ; 11       ; Untyped             ;
+; LPM_WIDTHS                                     ; 1        ; Untyped             ;
+; LPM_REPRESENTATION                             ; UNSIGNED ; Untyped             ;
+; LPM_PIPELINE                                   ; 0        ; Untyped             ;
+; LATENCY                                        ; 0        ; Untyped             ;
+; INPUT_A_IS_CONSTANT                            ; NO       ; Untyped             ;
+; INPUT_B_IS_CONSTANT                            ; YES      ; Untyped             ;
+; USE_EAB                                        ; OFF      ; Untyped             ;
+; MAXIMIZE_SPEED                                 ; 5        ; Untyped             ;
+; DEVICE_FAMILY                                  ; MAX 10   ; Untyped             ;
+; CARRY_CHAIN                                    ; MANUAL   ; Untyped             ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT      ; TECH_MAPPER_APEX20K ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO     ; Untyped             ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0        ; Untyped             ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0        ; Untyped             ;
+; CBXI_PARAMETER                                 ; NOTHING  ; Untyped             ;
+; INPUT_A_FIXED_VALUE                            ; Bx       ; Untyped             ;
+; INPUT_B_FIXED_VALUE                            ; Bx       ; Untyped             ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF      ; Untyped             ;
++------------------------------------------------+----------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance         ;
++---------------------------------------+----------------+
+; Name                                  ; Value          ;
++---------------------------------------+----------------+
+; Number of entity instances            ; 1              ;
+; Entity Instance                       ; lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 4              ;
+;     -- LPM_WIDTHB                     ; 7              ;
+;     -- LPM_WIDTHP                     ; 11             ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED       ;
+;     -- INPUT_A_IS_CONSTANT            ; NO             ;
+;     -- INPUT_B_IS_CONSTANT            ; YES            ;
+;     -- USE_EAB                        ; OFF            ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO           ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx             ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx             ;
++---------------------------------------+----------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "division:d"                                                                                                                                                                           ;
++-----------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                                                                                                                          ;
++-----------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; num0      ; Input  ; Warning  ; Input port expression (9 bits) is wider than the input port (8 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; num1      ; Input  ; Warning  ; Input port expression (9 bits) is wider than the input port (8 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; remainder ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                                                                              ;
++-----------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fourAdder:fa3"                                                                                                                                                                         ;
++----------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                                                                                                                            ;
++----------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; a1       ; Input  ; Warning  ; Input port expression (32 bits) is wider than the input port (8 bits) it drives.  The 24 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; a1[7..0] ; Input  ; Info     ; Stuck at GND                                                                                                                                                                       ;
+; cout     ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                                                                                ;
++----------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fourAdder:fa2"                                                                                                                                                                       ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                                                                                                                                                            ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; a0      ; Input ; Warning  ; Input port expression (9 bits) is wider than the input port (8 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts.   ;
+; cin     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; cin[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fourAdder:fa0"                                                                                                                                                                        ;
++---------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                                                                                                            ;
++---------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; a0      ; Input  ; Warning  ; Input port expression (9 bits) is wider than the input port (8 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts.   ;
+; a1      ; Input  ; Warning  ; Input port expression (9 bits) is wider than the input port (8 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts.   ;
+; cin     ; Input  ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; cin[-1] ; Input  ; Info     ; Stuck at GND                                                                                                                                                                       ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                                                                                ;
++---------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 64                          ;
+; cycloneiii_ff         ; 33                          ;
+;     CLR               ; 2                           ;
+;     CLR SLD           ; 6                           ;
+;     ENA               ; 9                           ;
+;     ENA CLR           ; 6                           ;
+;     SLD               ; 3                           ;
+;     plain             ; 7                           ;
+; cycloneiii_lcell_comb ; 416                         ;
+;     arith             ; 114                         ;
+;         1 data inputs ; 3                           ;
+;         2 data inputs ; 28                          ;
+;         3 data inputs ; 83                          ;
+;     normal            ; 302                         ;
+;         0 data inputs ; 21                          ;
+;         1 data inputs ; 9                           ;
+;         2 data inputs ; 129                         ;
+;         3 data inputs ; 39                          ;
+;         4 data inputs ; 104                         ;
+;                       ;                             ;
+; Max LUT depth         ; 28.00                       ;
+; Average LUT depth     ; 15.73                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:02     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+    Info: Processing started: Wed Dec 04 17:34:35 2024
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off calculatorGame -c calculatorGame
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file de10_lite_golden_top.v
+    Info (12023): Found entity 1: DE10_LITE_Golden_Top File: Z:/eecs3201/version2/Project_finalVersion/DE10_LITE_Golden_Top.v Line: 29
+Info (12021): Found 1 design units, including 1 entities, in source file calculatorgame.v
+    Info (12023): Found entity 1: calculatorGame File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file display.v
+    Info (12023): Found entity 1: display File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file fulladder.v
+    Info (12023): Found entity 1: fullAdder File: Z:/eecs3201/version2/Project_finalVersion/fullAdder.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file fouradder.v
+    Info (12023): Found entity 1: fourAdder File: Z:/eecs3201/version2/Project_finalVersion/fourAdder.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file multiplication.v
+    Info (12023): Found entity 1: multiplication File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file division.v
+    Info (12023): Found entity 1: division File: Z:/eecs3201/version2/Project_finalVersion/division.v Line: 1
+Warning (10236): Verilog HDL Implicit Net warning at calculatorGame.v(70): created implicit net for "cout" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 70
+Warning (10236): Verilog HDL Implicit Net warning at display.v(5): created implicit net for "a" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 5
+Warning (10236): Verilog HDL Implicit Net warning at display.v(6): created implicit net for "b" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 6
+Warning (10236): Verilog HDL Implicit Net warning at display.v(7): created implicit net for "c" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 7
+Warning (10236): Verilog HDL Implicit Net warning at display.v(8): created implicit net for "d" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 8
+Warning (10236): Verilog HDL Implicit Net warning at display.v(9): created implicit net for "f1" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 9
+Warning (10236): Verilog HDL Implicit Net warning at display.v(10): created implicit net for "f2" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 10
+Warning (10236): Verilog HDL Implicit Net warning at display.v(11): created implicit net for "f3" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 11
+Warning (10236): Verilog HDL Implicit Net warning at display.v(12): created implicit net for "f4" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 12
+Warning (10236): Verilog HDL Implicit Net warning at display.v(13): created implicit net for "f5" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 13
+Warning (10236): Verilog HDL Implicit Net warning at display.v(14): created implicit net for "f6" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 14
+Warning (10236): Verilog HDL Implicit Net warning at display.v(15): created implicit net for "f7" File: Z:/eecs3201/version2/Project_finalVersion/display.v Line: 15
+Info (12127): Elaborating entity "calculatorGame" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(61): truncated value with size 32 to match size of target (1) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 61
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(62): truncated value with size 32 to match size of target (1) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 62
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(63): truncated value with size 32 to match size of target (1) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 63
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(64): truncated value with size 32 to match size of target (1) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 64
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(65): truncated value with size 32 to match size of target (1) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 65
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(66): truncated value with size 32 to match size of target (1) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 66
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(67): truncated value with size 32 to match size of target (1) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 67
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(68): truncated value with size 32 to match size of target (1) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 68
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(116): truncated value with size 32 to match size of target (4) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 116
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(117): truncated value with size 32 to match size of target (4) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 117
+Warning (10230): Verilog HDL assignment warning at calculatorGame.v(118): truncated value with size 32 to match size of target (4) File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 118
+Info (12128): Elaborating entity "display" for hierarchy "display:d0" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 51
+Info (12128): Elaborating entity "fourAdder" for hierarchy "fourAdder:fa0" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 57
+Info (12128): Elaborating entity "fullAdder" for hierarchy "fourAdder:fa0|fullAdder:f0" File: Z:/eecs3201/version2/Project_finalVersion/fourAdder.v Line: 9
+Info (12128): Elaborating entity "multiplication" for hierarchy "multiplication:multiplier" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 87
+Warning (10240): Verilog HDL Always Construct warning at multiplication.v(9): inferring latch(es) for variable "firstNum", which holds its previous value in one or more paths through the always construct File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Warning (10240): Verilog HDL Always Construct warning at multiplication.v(9): inferring latch(es) for variable "secondNum", which holds its previous value in one or more paths through the always construct File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (10041): Inferred latch for "secondNum[0]" at multiplication.v(9) File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (10041): Inferred latch for "secondNum[1]" at multiplication.v(9) File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (10041): Inferred latch for "secondNum[2]" at multiplication.v(9) File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (10041): Inferred latch for "secondNum[3]" at multiplication.v(9) File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (10041): Inferred latch for "firstNum[0]" at multiplication.v(9) File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (10041): Inferred latch for "firstNum[1]" at multiplication.v(9) File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (10041): Inferred latch for "firstNum[2]" at multiplication.v(9) File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (10041): Inferred latch for "firstNum[3]" at multiplication.v(9) File: Z:/eecs3201/version2/Project_finalVersion/multiplication.v Line: 9
+Info (12128): Elaborating entity "division" for hierarchy "division:d" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 92
+Info (278001): Inferred 4 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 116
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div1" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 117
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 118
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "Mult0" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 117
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 116
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 116
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "7"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_csl.tdf
+    Info (12023): Found entity 1: lpm_divide_csl File: Z:/eecs3201/version2/Project_finalVersion/db/lpm_divide_csl.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_ekh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_ekh File: Z:/eecs3201/version2/Project_finalVersion/db/sign_div_unsign_ekh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_6fe.tdf
+    Info (12023): Found entity 1: alt_u_div_6fe File: Z:/eecs3201/version2/Project_finalVersion/db/alt_u_div_6fe.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_t3c.tdf
+    Info (12023): Found entity 1: add_sub_t3c File: Z:/eecs3201/version2/Project_finalVersion/db/add_sub_t3c.tdf Line: 23
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_u3c.tdf
+    Info (12023): Found entity 1: add_sub_u3c File: Z:/eecs3201/version2/Project_finalVersion/db/add_sub_u3c.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div1" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 117
+Info (12133): Instantiated megafunction "lpm_divide:Div1" with the following parameter: File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 117
+    Info (12134): Parameter "LPM_WIDTHN" = "32"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_mtl.tdf
+    Info (12023): Found entity 1: lpm_divide_mtl File: Z:/eecs3201/version2/Project_finalVersion/db/lpm_divide_mtl.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_olh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_olh File: Z:/eecs3201/version2/Project_finalVersion/db/sign_div_unsign_olh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_qhe.tdf
+    Info (12023): Found entity 1: alt_u_div_qhe File: Z:/eecs3201/version2/Project_finalVersion/db/alt_u_div_qhe.tdf Line: 27
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 118
+Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter: File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 118
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ckl.tdf
+    Info (12023): Found entity 1: lpm_divide_ckl File: Z:/eecs3201/version2/Project_finalVersion/db/lpm_divide_ckl.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_bkh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_bkh File: Z:/eecs3201/version2/Project_finalVersion/db/sign_div_unsign_bkh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_0fe.tdf
+    Info (12023): Found entity 1: alt_u_div_0fe File: Z:/eecs3201/version2/Project_finalVersion/db/alt_u_div_0fe.tdf Line: 27
+Info (12130): Elaborated megafunction instantiation "lpm_mult:Mult0" File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 117
+Info (12133): Instantiated megafunction "lpm_mult:Mult0" with the following parameter: File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 117
+    Info (12134): Parameter "LPM_WIDTHA" = "4"
+    Info (12134): Parameter "LPM_WIDTHB" = "7"
+    Info (12134): Parameter "LPM_WIDTHP" = "11"
+    Info (12134): Parameter "LPM_WIDTHR" = "11"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "YES"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12131): Elaborated megafunction instantiation "lpm_mult:Mult0|multcore:mult_core", which is child of megafunction instantiation "lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_mult.tdf Line: 309
+Info (12131): Elaborated megafunction instantiation "lpm_mult:Mult0|multcore:mult_core|mpar_add:padder", which is child of megafunction instantiation "lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/multcore.tdf Line: 229
+Info (12131): Elaborated megafunction instantiation "lpm_mult:Mult0|altshift:external_latency_ffs", which is child of megafunction instantiation "lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_mult.tdf Line: 352
+Warning (12241): 4 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "n1[0]" is stuck at GND File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 7
+    Warning (13410): Pin "n1[4]" is stuck at GND File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 7
+    Warning (13410): Pin "n3[5]" is stuck at GND File: Z:/eecs3201/version2/Project_finalVersion/calculatorGame.v Line: 7
+Info (286030): Timing-Driven Synthesis is running
+Info (144001): Generated suppressed messages file Z:/eecs3201/version2/Project_finalVersion/output_files/calculatorGame.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 489 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 12 input pins
+    Info (21059): Implemented 52 output pins
+    Info (21061): Implemented 425 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 31 warnings
+    Info: Peak virtual memory: 4861 megabytes
+    Info: Processing ended: Wed Dec 04 17:34:49 2024
+    Info: Elapsed time: 00:00:14
+    Info: Total CPU time (on all processors): 00:00:11
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in Z:/eecs3201/version2/Project_finalVersion/output_files/calculatorGame.map.smsg.
+
+
